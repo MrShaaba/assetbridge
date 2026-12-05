@@ -1,0 +1,148 @@
+[
+  {
+    "name": "Three-source units and gaps",
+    "input": {
+      "fields": [
+        {
+          "name": "stock",
+          "type": "number",
+          "absoluteTolerance": 0
+        },
+        {
+          "name": "massKg",
+          "type": "number",
+          "absoluteTolerance": 0.01
+        },
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "sources": [
+        {
+          "name": "warehouse",
+          "key": "sku",
+          "mapping": {
+            "stock": {
+              "path": "quantity"
+            },
+            "massKg": {
+              "path": "grams",
+              "scale": 0.001
+            },
+            "label": {
+              "path": "name"
+            }
+          },
+          "rows": [
+            {
+              "sku": "A-001",
+              "quantity": 0,
+              "grams": 1200,
+              "name": "Bracket"
+            },
+            {
+              "sku": "A-002",
+              "quantity": 5,
+              "grams": 2400,
+              "name": null
+            },
+            {
+              "sku": "A-003",
+              "quantity": 8,
+              "grams": 800,
+              "name": "Washer"
+            },
+            {
+              "sku": "A-004",
+              "quantity": 7,
+              "grams": 500,
+              "name": "Bolt"
+            }
+          ]
+        },
+        {
+          "name": "catalog",
+          "key": "id",
+          "mapping": {
+            "stock": {
+              "path": "stock"
+            },
+            "massKg": {
+              "path": "mass"
+            },
+            "label": {
+              "path": "label"
+            }
+          },
+          "rows": [
+            {
+              "id": "A-001",
+              "stock": 0,
+              "mass": "1.205",
+              "label": "Bracket"
+            },
+            {
+              "id": "A-002",
+              "stock": 5,
+              "mass": 2.4
+            },
+            {
+              "id": "A-003",
+              "stock": 8,
+              "mass": 0.8,
+              "label": "Washer"
+            },
+            {
+              "id": "A-003",
+              "stock": 9,
+              "mass": 0.8,
+              "label": "Washer"
+            }
+          ]
+        },
+        {
+          "name": "planning",
+          "key": "asset",
+          "mapping": {
+            "stock": {
+              "path": "count"
+            },
+            "massKg": {
+              "path": "kg"
+            },
+            "label": {
+              "path": "title"
+            }
+          },
+          "rows": [
+            {
+              "asset": "A-001",
+              "count": 0,
+              "kg": 1.2,
+              "title": "Bracket"
+            },
+            {
+              "asset": "A-002",
+              "count": null,
+              "kg": 2.4,
+              "title": null
+            },
+            {
+              "asset": "A-003",
+              "count": 8,
+              "kg": 0.8,
+              "title": "Washer"
+            },
+            {
+              "asset": "A-004",
+              "count": 7,
+              "kg": 0.5,
+              "title": "Bolt"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
